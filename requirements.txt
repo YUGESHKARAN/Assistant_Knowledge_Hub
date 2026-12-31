@@ -1,6 +1,6 @@
-langchain
-langchain_groq
-langchain_core
+sarvamai>=0.1.28
+pydantic>=2.0.0
+httpx
 langsmith
 
 python-dotenv

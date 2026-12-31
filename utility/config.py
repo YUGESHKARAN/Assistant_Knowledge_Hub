@@ -1,26 +1,22 @@
 
 import os
 from dotenv import load_dotenv
+
 load_dotenv()
 
 PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
 PINECONE_INDEX = os.getenv("PINECONE_INDEX")
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+SARVAM_API_KEY = os.getenv("SARVAM_API_KEY")
 
 EMBED_MODEL = "text-embedding-3-small"
-# LLM_MODEL = "llama-3.1-8b-instant"
-# LLM_MODEL = "meta-llama/llama-4-maverick-17b-128e-instruct"
-# LLM_MODEL = "meta-llama/Llama-4-Scout-17B-16E-Instruct"
+LLM_MODEL = os.getenv("LLM_MODEL", "sarvam-105b")
 
-# LLM_MODEL = "llama-3.3-70b-versatile"
-# LLM_MODEL = "openai/gpt-oss-20b"
-
-
-LLM_MODEL = "openai/gpt-oss-120b"
-# LLM_MODEL = "sarvam-30b"
-
-# SARVAM_API_KEY = os.getenv('SARVAM_API_KEY')  # LLM_MODEL e.g. "sarvam-30b"
+SARVAM_TIMEOUT_SECONDS = float(os.getenv("SARVAM_TIMEOUT_SECONDS", "30"))
+SARVAM_MAX_RETRIES = int(os.getenv("SARVAM_MAX_RETRIES", "2"))
+SARVAM_REASONING_EFFORT = os.getenv("SARVAM_REASONING_EFFORT", "low")
+SARVAM_MAX_TOKENS = int(os.getenv("SARVAM_MAX_TOKENS", "1500"))
+SARVAM_TEMPERATURE = float(os.getenv("SARVAM_TEMPERATURE", "0.4"))
 
 def build_response(
     content: str,
